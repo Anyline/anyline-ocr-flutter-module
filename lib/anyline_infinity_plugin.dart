@@ -73,10 +73,8 @@ class AnylineInfinityPlugin {
     switch (call.method) {
       case _eventOnScanResults:
         _handleScanResults(call.arguments);
-        break;
       case _eventOnUiElementClicked:
         _handleUiElementClicked(call.arguments);
-        break;
     }
   }
 

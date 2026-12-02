@@ -31,3 +31,6 @@
 #-keep @com.squareup.moshi.JsonClass class * { *; }
 #-keepclassmembers class kotlin.Metadata { *; }
 #-dontwarn org.jetbrains.annotations.**
+
+# AGP 9 dropped proguard-android.txt. Keep its -dontoptimize so R8 behaves as before.
+-dontoptimize

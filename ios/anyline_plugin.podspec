@@ -3,15 +3,16 @@
 # Run `pod lib lint anyline_plugin.podspec' to validate before publishing.
 #
 
-# Single source of truth for the bundled Anyline iOS SDK. The checksum is the
-# SHA-256 of the xcframework archive, and matches the one published in the SDK's
-# Package.swift. prepare_release.sh bumps both lines together — keep adjacent.
-anyline_sdk_version  = '56.7.0'
-anyline_sdk_checksum = '342776af621755fd8a5164c9e3a5e767a39b9534654b5a81f08dc5789e8ca7af'
+# The bundled Anyline iOS SDK. The checksum is the SHA-256 of the xcframework
+# archive, and matches the one published in the SDK's Package.swift.
+# prepare_release.sh bumps both lines together, and the version pin in
+# anyline_plugin/Package.swift with them; keep the two lines adjacent.
+anyline_sdk_version  = '57.0.0'
+anyline_sdk_checksum = '4267eac583285e2c69f219c0c7da0a62e59ca28f1c17af8eed9e558fa17feb35'
 
 Pod::Spec.new do |s|
   s.name             = 'anyline_plugin'
-  s.version          = '56.7.0'
+  s.version          = '57.0.1'
   s.summary          = 'Anyline SDK'
   s.description      = <<-DESC
 Anyline OCR Module
@@ -20,8 +21,8 @@ Anyline OCR Module
   s.license          = { :file => '../LICENSE' }
   s.author           = { 'Anyline GmbH' => 'capture-team@anyline.com' }
   s.source           = { :path => '.' }
-  s.source_files = 'Classes/**/*'
-  s.public_header_files = 'Classes/**/*.h'
+  s.source_files = 'anyline_plugin/Sources/anyline_plugin/**/*.{h,m}'
+  s.public_header_files = 'anyline_plugin/Sources/anyline_plugin/**/*.h'
   s.dependency 'Flutter'
 
   # The Anyline iOS SDK is vendored as a prebuilt xcframework fetched at
@@ -34,12 +35,12 @@ Anyline OCR Module
   s.prepare_command     = "sh fetch_anyline_sdk.sh #{anyline_sdk_version} #{anyline_sdk_checksum}"
 
   s.static_framework = true
-  s.platform = :ios, '12.0'
-  s.ios.deployment_target = '12.0'
+  s.platform = :ios, '15.0'
+  s.ios.deployment_target = '15.0'
 
-  # The vendored Anyline.xcframework ships no arm64 simulator slice
-  # (ios-arm64 device + ios-x86_64-simulator only), so exclude arm64 for the
-  # simulator SDK. On Apple Silicon, run on device or use Rosetta.
-  s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES', 'EXCLUDED_ARCHS[sdk=iphonesimulator*]' => 'arm64' }
-  s.user_target_xcconfig = { 'EXCLUDED_ARCHS[sdk=iphonesimulator*]' => 'arm64' }
+  # Anyline.xcframework's simulator slice is arm64 only. CocoaPods copies an xcframework slice only
+  # when it covers every architecture being built, and Xcode builds the simulator for arm64 and
+  # x86_64 unless told otherwise, so exclude x86_64 or the plugin finds no Anyline headers.
+  s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES', 'EXCLUDED_ARCHS[sdk=iphonesimulator*]' => 'x86_64' }
+  s.user_target_xcconfig = { 'EXCLUDED_ARCHS[sdk=iphonesimulator*]' => 'x86_64' }
 end

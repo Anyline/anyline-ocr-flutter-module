@@ -10,7 +10,7 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 const _kEditorHtmlAsset = 'anyline_assets/json_schema_editor/json-editor.html';
@@ -272,14 +272,14 @@ class JsonSchemaEditorWidget extends StatefulWidget {
   final ValueChanged<String>? onError;
 
   const JsonSchemaEditorWidget({
-    Key? key,
+    super.key,
     required this.schema,
     required this.value,
     required this.onChanged,
     this.visible = true,
     this.onHeightChanged,
     this.onError,
-  }) : super(key: key);
+  });
 
   @override
   State<JsonSchemaEditorWidget> createState() => _JsonSchemaEditorWidgetState();

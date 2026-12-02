@@ -12,13 +12,13 @@
 #   ./scripts/check-environment.sh --help    # Show help
 #
 # This script checks for:
-#   - Flutter SDK (minimum version 3.38.0)
+#   - Flutter SDK (minimum version 3.50.0)
 #   - Dart SDK (bundled with Flutter)
 #   - Java (for Android builds)
 #   - Gradle (for Android builds)
 #   - Android SDK and environment variables
 #   - Android Build Tools (for Flutter Android builds)
-#   - Android NDK 25.x (specified in pubspec.yaml)
+#   - Android NDK (flutter.ndkVersion; Gradle installs it if missing)
 #   - Xcode and iOS development tools (macOS only)
 #   - CocoaPods (macOS only, REQUIRED for iOS builds)
 #   - xcrun devicectl (recommended for iOS device deployment)
@@ -48,13 +48,13 @@ Usage:
   ./scripts/check-environment.sh --help    # Show this help
 
 This script checks for:
-  - Flutter SDK (minimum version 3.38.0)
+  - Flutter SDK (minimum version 3.50.0)
   - Dart SDK (bundled with Flutter)
   - Java (for Android builds)
   - Gradle (for Android builds)
   - Android SDK and environment variables
   - Android Build Tools (for Flutter Android builds)
-  - Android NDK 25.x (specified in pubspec.yaml)
+  - Android NDK (flutter.ndkVersion; Gradle installs it if missing)
   - Xcode and iOS development tools (macOS only)
   - CocoaPods (macOS only, REQUIRED for iOS builds)
   - xcrun devicectl (recommended for iOS device deployment)
@@ -197,16 +197,16 @@ if command -v flutter &> /dev/null; then
         print_warning "Dart SDK not found in PATH (should be bundled with Flutter)"
     fi
 
-    # Validate minimum Flutter version (3.38.0, for the iOS host's scene template)
+    # Validate minimum Flutter version (3.50.0, the example's floor in pubspec.yaml)
     FLUTTER_MAJOR=$(echo "$FLUTTER_VERSION" | cut -d. -f1)
     FLUTTER_MINOR=$(echo "$FLUTTER_VERSION" | cut -d. -f2)
 
-    if [[ "$FLUTTER_MAJOR" -lt 3 ]] || [[ "$FLUTTER_MAJOR" -eq 3 && "$FLUTTER_MINOR" -lt 38 ]]; then
-        print_error "Flutter version must be 3.38.0 or higher (found: $FLUTTER_VERSION)"
+    if [[ "$FLUTTER_MAJOR" -lt 3 ]] || [[ "$FLUTTER_MAJOR" -eq 3 && "$FLUTTER_MINOR" -lt 50 ]]; then
+        print_error "Flutter version must be 3.50.0 or higher (found: $FLUTTER_VERSION)"
         print_fix "Update Flutter: flutter upgrade"
         HAS_ERRORS=true
     else
-        print_success "Flutter version meets minimum requirement (>=3.38.0)"
+        print_success "Flutter version meets minimum requirement (>=3.50.0)"
     fi
 
     # Check if flutter doctor has any critical issues (optional)
@@ -326,24 +326,25 @@ if [[ "$ANDROID_SDK_FOUND" == "true" ]]; then
         print_fix "Install Build Tools via Android Studio SDK Manager"
     fi
 
-    # Check for NDK (specified in pubspec.yaml: 25.1.8937393)
-    if [[ -d "$ANDROID_SDK_PATH/ndk" ]]; then
-        NDK_VERSIONS=$(ls -1 "$ANDROID_SDK_PATH/ndk" 2>/dev/null || true)
-        if echo "$NDK_VERSIONS" | grep -q "25\."; then
-            NDK_25_VERSION=$(echo "$NDK_VERSIONS" | grep "^25\." | sort -V | tail -n 1)
-            print_success "Android NDK 25.x found: $NDK_25_VERSION"
-        else
-            print_warning "Android NDK 25.x not found (required version: 25.1.8937393)"
-            print_fix "Install via Android Studio SDK Manager"
-            print_fix "Or via command line: \$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager 'ndk;25.1.8937393'"
-            if [[ -n "$NDK_VERSIONS" ]]; then
-                print_info "Available NDK versions: $(echo $NDK_VERSIONS | tr '\n' ', ' | sed 's/,$//')"
-            fi
-        fi
+    # Check for the NDK the example uses: flutter.ndkVersion, defined by the active Flutter SDK.
+    FLUTTER_NDK_VERSION=""
+    if command -v flutter &> /dev/null; then
+        FLUTTER_BIN=$(command -v flutter)
+        FLUTTER_SDK_ROOT=$(cd "$(dirname "$(readlink -f "$FLUTTER_BIN" 2>/dev/null || echo "$FLUTTER_BIN")")/.." && pwd)
+        FLUTTER_NDK_VERSION=$(sed -n 's/.*val ndkVersion: String = "\([0-9.]*\)".*/\1/p' \
+            "$FLUTTER_SDK_ROOT/packages/flutter_tools/gradle/src/main/kotlin/FlutterExtension.kt" 2>/dev/null | head -n 1)
+    fi
+    NDK_VERSIONS=$(ls -1 "$ANDROID_SDK_PATH/ndk" 2>/dev/null || true)
+    if [[ -z "$FLUTTER_NDK_VERSION" ]]; then
+        print_info "Could not read flutter.ndkVersion from the Flutter SDK; Gradle installs the NDK it needs on the first build"
+    elif echo "$NDK_VERSIONS" | grep -qxF "$FLUTTER_NDK_VERSION"; then
+        print_success "Android NDK $FLUTTER_NDK_VERSION found (flutter.ndkVersion)"
     else
-        print_warning "Android NDK directory not found"
-        print_info "NDK may be optional for basic Flutter Android builds"
-        print_fix "Install if needed: \$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager 'ndk;25.1.8937393'"
+        print_warning "Android NDK $FLUTTER_NDK_VERSION (flutter.ndkVersion) not installed; Gradle downloads it on the first build"
+        print_fix "Or install it now: \$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager 'ndk;$FLUTTER_NDK_VERSION'"
+        if [[ -n "$NDK_VERSIONS" ]]; then
+            print_info "Installed NDK versions: $(echo $NDK_VERSIONS | tr '\n' ', ' | sed 's/,$//')"
+        fi
     fi
 fi
 

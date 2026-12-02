@@ -9,7 +9,7 @@
 import 'dart:convert';
 
 import 'package:anyline_plugin/models/wrapper_session_parameters.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:anyline_plugin_example/infinity/json_schema_editor_widget.dart';
 import 'package:anyline_plugin_example/infinity/scan_options.dart';
 
@@ -41,10 +41,10 @@ class ScanOptionsScreen extends StatefulWidget {
   final String pluginVersion;
 
   const ScanOptionsScreen({
-    Key? key,
+    super.key,
     required this.initial,
     required this.pluginVersion,
-  }) : super(key: key);
+  });
 
   @override
   State<ScanOptionsScreen> createState() => _ScanOptionsScreenState();

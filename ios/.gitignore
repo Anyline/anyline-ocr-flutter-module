@@ -39,3 +39,6 @@ Icon?
 # Vendored Anyline iOS SDK fetched at `pod install`
 Anyline.xcframework/
 Anyline.xcframework.zip
+# Swift Package Manager build state (anyline_plugin/Package.swift)
+.build/
+.swiftpm/

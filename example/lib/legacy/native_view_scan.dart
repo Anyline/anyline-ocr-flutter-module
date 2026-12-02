@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:anyline_plugin/anyline_native_view.dart';
 import 'anyline_service.dart';
@@ -9,7 +9,7 @@ import 'scan_modes.dart';
 import 'result.dart';
 
 class NativeViewScan extends StatefulWidget {
-  const NativeViewScan({Key? key}) : super(key: key);
+  const NativeViewScan({super.key});
 
   static const routeName = '/nativeViewScan';
 
@@ -313,8 +313,6 @@ class _NativeViewScanState extends State<NativeViewScan> {
               }
             });
           }
-
-          break;
         case NATIVE_METHOD_ON_UI_ELEMENT_CLICKED:
         // clicked UI elements clicked events can be handled here
           break;

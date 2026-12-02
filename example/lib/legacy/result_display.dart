@@ -2,13 +2,13 @@ import 'dart:io';
 
 import 'result.dart';
 import 'styles.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:photo_view/photo_view.dart';
 
 import 'scan_modes.dart';
 
 class ResultDisplay extends StatelessWidget {
-  const ResultDisplay({Key? key}) : super(key: key);
+  const ResultDisplay({super.key});
 
   static const routeName = '/resultDisplay';
 
@@ -39,7 +39,7 @@ class ResultDisplay extends StatelessWidget {
 }
 
 class CompositeResultDisplay extends StatelessWidget {
-  const CompositeResultDisplay({Key? key}) : super(key: key);
+  const CompositeResultDisplay({super.key});
 
   static const routeName = '/compositeResultDisplay';
   static const displayResultMax = 10;
@@ -103,8 +103,7 @@ class CompositeResultDisplay extends StatelessWidget {
 }
 
 class ResultDetails extends StatelessWidget {
-  const ResultDetails(this.resultInfo, {Key? key})
-      : super(key: key);
+  const ResultDetails(this.resultInfo, {super.key});
 
   final ResultInfo resultInfo;
   Map<String, dynamic>? get json {
@@ -176,7 +175,7 @@ class ResultDetails extends StatelessWidget {
 }
 
 class FullScreenImage extends StatelessWidget {
-  const FullScreenImage({Key? key}) : super(key: key);
+  const FullScreenImage({super.key});
 
   static const routeName = '/resultDisplay/fullImage';
 

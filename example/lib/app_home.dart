@@ -1,10 +1,10 @@
 import 'package:anyline_plugin_example/infinity/main_scan_screen.dart';
 import 'package:anyline_plugin_example/legacy/home.dart';
 import 'package:anyline_plugin_example/legacy/styles.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AppHome extends StatelessWidget {
-  const AppHome({Key? key}) : super(key: key);
+  const AppHome({super.key});
 
   @override
   Widget build(BuildContext context) {

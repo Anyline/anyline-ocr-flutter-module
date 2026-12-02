@@ -1,7 +1,6 @@
 plugins {
     id "com.android.application"
-    id "kotlin-android"
-    // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
+    // The Flutter Gradle Plugin must be applied after the Android Gradle plugin.
     id "dev.flutter.flutter-gradle-plugin"
 }
 
@@ -9,7 +8,7 @@ android {
     compileSdk flutter.compileSdkVersion
     namespace = "io.anyline.flutter.examples"
 
-    ndkVersion '25.1.8937393' // Replace this with the version you're using
+    ndkVersion = flutter.ndkVersion
 
     lintOptions {
         disable 'InvalidPackage'
@@ -18,10 +17,6 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
-    }
-
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_17
     }
 
 
@@ -73,7 +68,7 @@ android {
             signingConfig signingConfigs.debug
             shrinkResources false
             minifyEnabled true
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
 }

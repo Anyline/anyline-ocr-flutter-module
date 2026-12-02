@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:anyline_plugin_example/infinity/scan_config.dart';
 
@@ -19,13 +19,13 @@ class ConfigBrowserWidget extends StatefulWidget {
   final ValueChanged<ScanConfig>? onDelete;
 
   const ConfigBrowserWidget({
-    Key? key,
+    super.key,
     required this.configsByGroup,
     required this.isScanning,
     required this.onConfigSelected,
     this.onEditSaveAs,
     this.onDelete,
-  }) : super(key: key);
+  });
 
   @override
   State<ConfigBrowserWidget> createState() => _ConfigBrowserWidgetState();

@@ -1,10 +1,7 @@
-import 'dart:async';
-import 'dart:convert';
-
-import 'package:anyline_plugin/anyline_plugin.dart';
+import 'package:anyline_plugin/anyline_infinity_plugin.dart';
+import 'package:anyline_plugin/models/wrapper_session_parameters.dart';
 import 'package:anyline_plugin_example/env_info.dart';
-import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import 'package:anyline_plugin_example/legacy/home.dart';
@@ -14,28 +11,59 @@ void main() {
   runApp(AnylineDemoApp());
 }
 
-/// This is just a minimal example function to show how to use our plugin as
-/// fast as possible. For the complete example app implementation, please refer to
-/// the Flutter example app in the documentation.
-void scanWithAnyline() async {
-  /// Instantiate the plugin.
-  var anylinePlugin = AnylinePlugin();
+/// A minimal example of the Anyline Infinity Plugin: initialize the SDK, start
+/// a scan with a ScanViewConfig and receive its results. For the complete
+/// flow, see the example app and the Infinity Plugin getting started guide:
+/// https://documentation.anyline.com/flutter-plugin-component/latest/infinity-plugins/getting-started.html
+Future<void> scanWithAnyline() async {
+  final infinityPlugin = AnylineInfinityPlugin();
 
-  /// Load the config file which also includes the license key (for more info
-  /// visit documentation.anyline.com).
-  var config = await rootBundle.loadString('anyline_assets/config/legacy/AnalogDigitalMeterConfig.json');
+  // Initialize the SDK with your Anyline license key.
+  final initResponse = await infinityPlugin.requestSdkInitialization(
+    WrapperSessionSdkInitializationRequest(licenseKey: 'YOUR_LICENSE_KEY'),
+  );
+  if (initResponse.initialized != true) {
+    debugPrint(
+        'SDK initialization failed: ${initResponse.failInfo?.lastError}');
+    return;
+  }
 
-  /// Start the scanning process.
-  var stringResult =
-      await (anylinePlugin.startScanning(config) as FutureOr<String>);
+  // Subscribe to the scan results before starting the scan: the result
+  // stream does not buffer events.
+  final subscription = infinityPlugin.onScanResults.listen((results) {
+    for (final scanResult
+        in results.exportedScanResults ?? const <ExportedScanResult>[]) {
+      debugPrint('Scan result: ${scanResult.pluginResult?.toJson()}');
+    }
+  });
 
-  /// Convert the stringResult to a Map to access the result fields. It is
-  /// recommended to create result classes that fit your use case. For more
-  /// information on that, visit the Flutter Guide on documentation.anyline.com.
-  Map<String, dynamic>? result =
-      jsonDecode(stringResult) as Map<String, dynamic>;
+  // Configure how scan results are delivered: here, result images are
+  // returned base64-encoded in the result, as PNG.
+  final scanResultConfig = WrapperSessionScanResultConfig(
+    imageContainer: ExportedScanResultImageContainer(
+      encoded: ExportedScanResultImageContainerEncoded(),
+    ),
+    imageParameters: ExportedScanResultImageParameters(
+      format: ExportedScanResultImageFormat.PNG,
+      quality: 50,
+    ),
+  );
 
-  if (kDebugMode) {
-    print(result);
+  // Start scanning with a ScanViewConfig. The call completes when the scan
+  // session ends.
+  final scanViewConfig = await rootBundle.loadString(
+      'anyline_assets/config/infinity/analog_digital_meter_config.json');
+  try {
+    final response = await infinityPlugin.requestScanStart(
+      WrapperSessionScanStartRequest(
+        scanViewConfigContentString: scanViewConfig,
+        scanResultConfig: scanResultConfig,
+      ),
+    );
+    debugPrint('Scan session ended: ${response.status}');
+  } on PlatformException catch (e) {
+    debugPrint('Scan error: ${e.message}');
+  } finally {
+    await subscription.cancel();
   }
 }

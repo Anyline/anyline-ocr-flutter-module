@@ -215,7 +215,6 @@ class AnylineServiceImpl implements AnylineService {
             if (_continuousCount > maxContinuousResultCount) {
               anylinePlugin.tryStopScan(null);
             }
-            break;
           case NATIVE_METHOD_ON_UI_ELEMENT_CLICKED:
             // clicked UI elements clicked events can be handled here
             break;

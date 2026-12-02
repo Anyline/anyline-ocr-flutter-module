@@ -5,7 +5,7 @@ import 'package:anyline_plugin/anyline_infinity_plugin.dart';
 import 'package:anyline_plugin/anyline_native_view.dart';
 import 'package:anyline_plugin/models/sdk_config.dart';
 import 'package:anyline_plugin/models/wrapper_session_parameters.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -29,7 +29,7 @@ const _kJsonExtension = '.json';
 class InfinityMainScanScreen extends StatefulWidget {
   static const routeName = '/infinity';
 
-  const InfinityMainScanScreen({Key? key}) : super(key: key);
+  const InfinityMainScanScreen({super.key});
 
   @override
   State<InfinityMainScanScreen> createState() =>
