@@ -30,3 +30,6 @@ Runner/GeneratedPluginRegistrant.*
 !default.mode2v3
 !default.pbxuser
 !default.perspectivev3
+
+# SPM pins: Package.swift pins the Anyline SDK version exactly, so Package.resolved is not tracked
+**/xcshareddata/swiftpm/Package.resolved

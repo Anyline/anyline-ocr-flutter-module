@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:anyline_plugin/models/wrapper_session_parameters.dart';
 
 import 'package:anyline_plugin_example/infinity/plugin_type_helper.dart';
@@ -18,10 +18,10 @@ class ResultCard extends StatelessWidget {
   final void Function(String blobKey, String correctedResult) onReportUCR;
 
   const ResultCard({
-    Key? key,
+    super.key,
     required this.result,
     required this.onReportUCR,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

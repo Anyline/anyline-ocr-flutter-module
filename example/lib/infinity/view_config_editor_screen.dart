@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:anyline_plugin_example/infinity/json_schema_editor_widget.dart';
 import 'package:anyline_plugin_example/infinity/scan_config.dart';
@@ -17,10 +17,10 @@ class ViewConfigEditorScreen extends StatefulWidget {
   final String pluginVersion;
 
   const ViewConfigEditorScreen({
-    Key? key,
+    super.key,
     required this.config,
     required this.pluginVersion,
-  }) : super(key: key);
+  });
 
   @override
   State<ViewConfigEditorScreen> createState() => _ViewConfigEditorScreenState();

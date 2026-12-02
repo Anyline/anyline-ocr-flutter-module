@@ -1,7 +1,7 @@
 import 'result.dart';
 import 'scan_modes.dart';
 import 'styles.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'dart:io';
 
 import 'package:intl/intl.dart';
@@ -10,7 +10,7 @@ import 'date_helpers.dart';
 import 'result_display.dart';
 
 class ResultList extends StatelessWidget {
-  ResultList(this.results, {Key? key}) : super(key: key);
+  ResultList(this.results, {super.key});
   static const routeName = '/resultList';
   final fullDate = DateFormat('d/M/y, HH:mm');
   final time = DateFormat('HH:mm');
@@ -55,8 +55,7 @@ class ResultList extends StatelessWidget {
 }
 
 class CompositeResultListItem extends StatelessWidget {
-  CompositeResultListItem(this.result, this.timestamp, {Key? key})
-      : super(key: key);
+  CompositeResultListItem(this.result, this.timestamp, {super.key});
   final Result result;
   final String timestamp;
 
@@ -121,7 +120,7 @@ class CompositeResultListItem extends StatelessWidget {
 }
 
 class ResultListItem extends StatelessWidget {
-  ResultListItem(this.result, this.timestamp, {Key? key}) : super(key: key);
+  ResultListItem(this.result, this.timestamp, {super.key});
   final Result result;
   final String timestamp;
 

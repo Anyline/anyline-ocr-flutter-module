@@ -45,6 +45,5 @@ app.*.map.json
 
 # note: do not ignore pubspec.lock for the example app (on the same note, the Podfile.lock).
 
-ios/Runner.xcodeproj/xcshareddata/
 
 .vscode

@@ -1,12 +1,12 @@
 import 'package:anyline_plugin/constants.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 
 class AnylineNativeView extends StatelessWidget {
-  const AnylineNativeView({Key? key}) : super(key: key);
+  const AnylineNativeView({super.key});
 
   @override
   Widget build(BuildContext context) {

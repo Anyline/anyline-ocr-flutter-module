@@ -12,7 +12,7 @@
 
 ## Documentation Resources
 
-- [Getting Started](https://documentation.anyline.com/flutter-plugin-component/latest/index.html)
+- [Getting Started](https://documentation.anyline.com/flutter-plugin-component/latest/infinity-plugins/getting-started.html)
 - [Release Notes](https://documentation.anyline.com/flutter-plugin-component/latest/release-notes.html)
 
 ## Get Help (Support)

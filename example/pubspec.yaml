@@ -1,20 +1,23 @@
 name: anyline_plugin_example
 description: Demonstrates how to use the anyline_plugin plugin.
-version: 56.7.0
+version: 57.0.1
 
 # The following line prevents the package from being accidentally published to
 # pub.dev using `pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 
 environment:
-  sdk: '>=2.12.0 <4.0.0'
-  # The iOS host uses the scene template, which needs FlutterImplicitEngineDelegate (3.38).
-  flutter: ">=3.38.0"
+  # Must stay >= 3.0: Flutter 3.50 cannot evaluate `const Row`/`const Column` in libraries on a
+  # pre-3.0 language version.
+  sdk: ^3.6.0
+  # The Android host uses AGP 9, and the lock file needs the Dart that ships with Flutter 3.50.
+  flutter: ">=3.50.0"
 
 dependencies:
   flutter:
     sdk: flutter
 
+  material_ui: ^1.11.1
   photo_view: ^0.15.0
   intl: ^0.20.2
   shared_preferences: ^2.5.3
@@ -43,6 +46,8 @@ dev_dependencies:
 
 # The following section is specific to Flutter.
 flutter:
+  config:
+    enable-swift-package-manager: true
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in

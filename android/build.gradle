@@ -4,8 +4,7 @@ version '1.0'
 
 buildscript {
     ext {
-        anyline_sdk_version = '56.7.0'
-        kotlin_version = "1.8.21"
+        anyline_sdk_version = '57.0.1'
     }
     repositories {
         google()
@@ -14,7 +13,6 @@ buildscript {
 
     dependencies {
         classpath 'com.android.tools.build:gradle:8.6.0'
-        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
     }
 }
 
@@ -29,7 +27,6 @@ rootProject.allprojects {
 }
 
 apply plugin: 'com.android.library'
-apply plugin: 'kotlin-android' // When converting Java files to Kotlin, make sure to move the Kotlin files from "src/main/java" to "src/main/kotlin/"
 
 android {
     namespace "io.anyline.flutter"
@@ -54,12 +51,4 @@ android {
 dependencies {
     implementation 'androidx.annotation:annotation:1.1.0'
     implementation 'androidx.multidex:multidex:2.0.1'
-    constraints {
-        implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.0") {
-            because("kotlin-stdlib-jdk7 is now a part of kotlin-stdlib")
-        }
-        implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.0") {
-            because("kotlin-stdlib-jdk8 is now a part of kotlin-stdlib")
-        }
-    }
 }

@@ -7,7 +7,7 @@ import 'native_view_scan.dart';
 import 'result.dart';
 import 'styles.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import 'package:anyline_plugin_example/app_home.dart';
@@ -17,7 +17,7 @@ import 'scan_modes.dart';
 import 'license_state.dart';
 
 class AnylineDemoApp extends StatelessWidget {
-  const AnylineDemoApp({Key? key}) : super(key: key);
+  const AnylineDemoApp({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -45,7 +45,7 @@ class AnylineDemoApp extends StatelessWidget {
 class Home extends StatefulWidget {
   static const routeName = '/legacy';
 
-  const Home({Key? key}) : super(key: key);
+  const Home({super.key});
 
   @override
   _HomeState createState() => _HomeState();
@@ -618,7 +618,7 @@ class _HomeState extends State<Home> {
 }
 
 class ScanButton extends StatelessWidget {
-  ScanButton({Key? key, required this.text, this.onPressed}) : super(key: key);
+  ScanButton({super.key, required this.text, this.onPressed});
 
   final String text;
   final Function? onPressed;
@@ -668,8 +668,7 @@ class ScanButton extends StatelessWidget {
 }
 
 class UseCaseButton extends StatelessWidget {
-  UseCaseButton({Key? key, this.image, required this.text, this.onPressed})
-      : super(key: key);
+  UseCaseButton({super.key, this.image, required this.text, this.onPressed});
 
   final ImageProvider? image;
   final String text;

@@ -1,5 +1,5 @@
 import 'package:anyline_plugin/models/wrapper_session_parameters.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:anyline_plugin_example/infinity/result_card_widget.dart';
 
@@ -13,12 +13,12 @@ class ResultListWidget extends StatelessWidget {
   final VoidCallback onStop;
 
   const ResultListWidget({
-    Key? key,
+    super.key,
     required this.results,
     required this.isScanning,
     required this.onReportUCR,
     required this.onStop,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

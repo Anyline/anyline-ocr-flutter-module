@@ -29,20 +29,20 @@ class AnylineException implements Exception {
 
 /// License is invalid or expired.
 class AnylineLicenseException extends AnylineException {
-  AnylineLicenseException(String? message) : super(message);
+  AnylineLicenseException(super.message);
 }
 
 /// Config JSON is malformed or missing necessary parts.
 class AnylineConfigException extends AnylineException {
-  AnylineConfigException(String? message) : super(message);
+  AnylineConfigException(super.message);
 }
 
 /// Camera Permission is not granted.
 class AnylineCameraPermissionException extends AnylineException {
-  AnylineCameraPermissionException(String? message) : super(message);
+  AnylineCameraPermissionException(super.message);
 }
 
 /// Anyline OCR Core threw an exception.
 class AnylineCoreException extends AnylineException {
-  AnylineCoreException(String? message) : super(message);
+  AnylineCoreException(super.message);
 }
