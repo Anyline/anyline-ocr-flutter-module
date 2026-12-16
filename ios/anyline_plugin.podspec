@@ -7,12 +7,12 @@
 # archive, and matches the one published in the SDK's Package.swift.
 # prepare_release.sh bumps both lines together, and the version pin in
 # anyline_plugin/Package.swift with them; keep the two lines adjacent.
-anyline_sdk_version  = '57.0.0'
-anyline_sdk_checksum = '4267eac583285e2c69f219c0c7da0a62e59ca28f1c17af8eed9e558fa17feb35'
+anyline_sdk_version  = '57.1.0'
+anyline_sdk_checksum = '63765b3d1bd4f2a5ebfdd8c9eca55ded8519a3d05b2b982bc49c638fb5748a75'
 
 Pod::Spec.new do |s|
   s.name             = 'anyline_plugin'
-  s.version          = '57.0.1'
+  s.version          = '57.1.0'
   s.summary          = 'Anyline SDK'
   s.description      = <<-DESC
 Anyline OCR Module
