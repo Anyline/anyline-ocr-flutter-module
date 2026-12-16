@@ -11,7 +11,7 @@ let package = Package(
         .library(name: "anyline-plugin", targets: ["anyline_plugin"])
     ],
     dependencies: [
-        .package(url: "https://github.com/Anyline/anyline-ocr-spm-module.git", exact: "57.0.0")
+        .package(url: "https://github.com/Anyline/anyline-ocr-spm-module.git", exact: "57.1.0")
     ],
     targets: [
         .target(
